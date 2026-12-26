@@ -3,12 +3,12 @@ import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyCVZauv2qx6cPLRkazMjRDfjMhaGpAHraw",
   authDomain: "aquanox-c8956.firebaseapp.com",
   projectId: "aquanox-c8956",
   storageBucket: "aquanox-c8956.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  messagingSenderId: "243124130122",
+  appId: "1:243124130122:web:39eeee2984f1933899b1b3"
 };
 
 export const app = initializeApp(firebaseConfig);
