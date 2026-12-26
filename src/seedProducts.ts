@@ -1,5 +1,11 @@
-import { doc, serverTimestamp, setDoc } from "firebase/firestore";
-import { db } from "./firebase";
+const FIREBASE_CONFIG = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "aquanox-c8956.firebaseapp.com",
+  projectId: "aquanox-c8956",
+  storageBucket: "aquanox-c8956.firebasestorage.app",
+  messagingSenderId: "243124130122",
+  appId: "1:243124130122:web:39eeee2984f1933899b1b3",
+};
 
 const BASE =
   "https://raw.githubusercontent.com/priyangshu507/Aquanox/main/src/assets/images/";
@@ -61,7 +67,21 @@ const CATEGORIES = [
   },
 ];
 
-export async function seedAquanoxProducts() {
+async function importCdn(url: string) {
+  return import(/* @vite-ignore */ url);
+}
+
+export async function seedAquanoxProducts(): Promise<number> {
+  const { initializeApp, getApps } = await importCdn(
+    "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"
+  );
+  const { getFirestore, doc, setDoc, serverTimestamp } = await importCdn(
+    "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"
+  );
+
+  const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
+  const db = getFirestore(app);
+
   let count = 0;
 
   for (const cat of CATEGORIES) {
