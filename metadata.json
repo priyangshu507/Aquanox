@@ -1,0 +1,6 @@
+{
+  "name": "Aquanox Mobile Preview",
+  "description": "Interactive mobile preview for the Aquanox Customer, Dealer, and Owner apps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
