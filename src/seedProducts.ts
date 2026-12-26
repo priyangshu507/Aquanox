@@ -1,5 +1,5 @@
 const FIREBASE_CONFIG = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyCVZauv2qx6cPLRkazMjRDfjMhaGpAHraw",
   authDomain: "aquanox-c8956.firebaseapp.com",
   projectId: "aquanox-c8956",
   storageBucket: "aquanox-c8956.firebasestorage.app",
@@ -67,15 +67,15 @@ const CATEGORIES = [
   },
 ];
 
-async function importCdn(url: string) {
-  return import(/* @vite-ignore */ url);
-}
+const loadEsm = new Function("url", "return import(url);") as (
+  url: string
+) => Promise<any>;
 
 export async function seedAquanoxProducts(): Promise<number> {
-  const { initializeApp, getApps } = await importCdn(
+  const { initializeApp, getApps } = await loadEsm(
     "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"
   );
-  const { getFirestore, doc, setDoc, serverTimestamp } = await importCdn(
+  const { getFirestore, doc, setDoc, serverTimestamp } = await loadEsm(
     "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"
   );
 
